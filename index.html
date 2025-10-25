@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_3cc201f52cebbad985ef7826d40735e5 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+</head>
+<body>
+    
+    
+<div style="position: fixed;
+            top: 10px; left: 50px; width: 450px;
+            background-color: white; border:2px solid grey; z-index:9999;
+            font-size:14px; padding: 10px">
+<b>SPSS Error Comparison</b><br>
+<hr style="margin:5px 0;">
+<span style="color:#8B0000;">●</span> <b>Toronto Western:</b> Mean error 245 km, Std Dev 687 km<br>
+<span style="color:#228B22;">●</span> <b>Other Hospitals:</b> Mean error <17 km, Std Dev <33 km<br>
+<hr style="margin:5px 0;">
+<b>Conclusion:</b> Toronto Western SPSS data is uniquely problematic!<br>
+<i>Toggle layers to compare</i>
+</div>
+    
+            <div class="folium-map" id="map_3cc201f52cebbad985ef7826d40735e5" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_3cc201f52cebbad985ef7826d40735e5 = L.map(
+                "map_3cc201f52cebbad985ef7826d40735e5",
+                {
+                    center: [56.1304, -106.3468],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 4,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_7b6f503373bbfaeb9bd487f9d5693dc4 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_7b6f503373bbfaeb9bd487f9d5693dc4.addTo(map_3cc201f52cebbad985ef7826d40735e5);
+        
+    
+            var feature_group_f284cb56d68b80ebb530d1a4d3c8a27e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_bc351b5aa0876cc2e9ff7b319cd5e94e = L.marker(
+                [43.6534492, -79.40547699999999],
+                {
+}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var icon_36381350aaab2dabbaf9e0359315835d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "warning-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_98afedc2122642fd3488f3db14c11709 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_11ee8cb8ac9df15a1e9819fa7fed990d = $(`<div id="html_11ee8cb8ac9df15a1e9819fa7fed990d" style="width: 100.0%; height: 100.0%;"><b>Toronto Western Hospital</b><br>Mean SPSS Error: 245 km<br>Std Dev: 687 km</div>`)[0];
+                popup_98afedc2122642fd3488f3db14c11709.setContent(html_11ee8cb8ac9df15a1e9819fa7fed990d);
+            
+        
+
+        marker_bc351b5aa0876cc2e9ff7b319cd5e94e.bindPopup(popup_98afedc2122642fd3488f3db14c11709)
+        ;
+
+        
+    
+    
+            marker_bc351b5aa0876cc2e9ff7b319cd5e94e.bindTooltip(
+                `<div>
+                     Toronto Western Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bc351b5aa0876cc2e9ff7b319cd5e94e.setIcon(icon_36381350aaab2dabbaf9e0359315835d);
+            
+    
+            var circle_743f848b0a02f7a0a8168902a8284768 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 113000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_00a62dce534712770e8bc192ca57d1b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9843914b4d5134668d0a490f66dd5c27 = $(`<div id="html_9843914b4d5134668d0a490f66dd5c27" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: V8B<br>         SPSS: 113.0 km | Actual: 4449.5 km<br>         <b>Error: 4337 km</b>         </div>`)[0];
+                popup_00a62dce534712770e8bc192ca57d1b7.setContent(html_9843914b4d5134668d0a490f66dd5c27);
+            
+        
+
+        circle_743f848b0a02f7a0a8168902a8284768.bindPopup(popup_00a62dce534712770e8bc192ca57d1b7)
+        ;
+
+        
+    
+    
+            var circle_marker_835e66e5ac455a5c1b31f1f71f531013 = L.circleMarker(
+                [49.721028377988524, -123.14138177699024],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_179cbd5f7a1a9dbdf323819fa2fc13a5 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 4237000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_247d656bceac6e09e17c826708a74e18 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8f1faa4f0787db5736a1f8454e9269c3 = $(`<div id="html_8f1faa4f0787db5736a1f8454e9269c3" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L1K<br>         SPSS: 4237.0 km | Actual: 70.5 km<br>         <b>Error: 4167 km</b>         </div>`)[0];
+                popup_247d656bceac6e09e17c826708a74e18.setContent(html_8f1faa4f0787db5736a1f8454e9269c3);
+            
+        
+
+        circle_179cbd5f7a1a9dbdf323819fa2fc13a5.bindPopup(popup_247d656bceac6e09e17c826708a74e18)
+        ;
+
+        
+    
+    
+            var circle_marker_1a914b25ea385473d25b006b0c9fa923 = L.circleMarker(
+                [43.93773775959168, -78.84518610429294],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_b8d34a2bc51bedf026ef132e95944816 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_57b372fd5482bb43769bb703ad81f213 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9e9dd77714eb6131ebe6a952710f234b = $(`<div id="html_9e9dd77714eb6131ebe6a952710f234b" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: V1H<br>         SPSS: 3.0 km | Actual: 3977.1 km<br>         <b>Error: 3974 km</b>         </div>`)[0];
+                popup_57b372fd5482bb43769bb703ad81f213.setContent(html_9e9dd77714eb6131ebe6a952710f234b);
+            
+        
+
+        circle_b8d34a2bc51bedf026ef132e95944816.bindPopup(popup_57b372fd5482bb43769bb703ad81f213)
+        ;
+
+        
+    
+    
+            var circle_marker_14db8759ac9717069c9691dd693458b4 = L.circleMarker(
+                [50.24798394511877, -119.37985669416932],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_c60f0909d6dd63fa99f584116f749ba4 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3786000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_c7a4e5803d8118125862a32a673db97f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c1c1b495a90429fa0222b44a2c7e4522 = $(`<div id="html_c1c1b495a90429fa0222b44a2c7e4522" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L0M<br>         SPSS: 3786.0 km | Actual: 116.4 km<br>         <b>Error: 3670 km</b>         </div>`)[0];
+                popup_c7a4e5803d8118125862a32a673db97f.setContent(html_c1c1b495a90429fa0222b44a2c7e4522);
+            
+        
+
+        circle_c60f0909d6dd63fa99f584116f749ba4.bindPopup(popup_c7a4e5803d8118125862a32a673db97f)
+        ;
+
+        
+    
+    
+            var circle_marker_ff61542e64acdfae63956a1f98fdcf5f = L.circleMarker(
+                [44.32585652481179, -79.95782334163928],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_806ee815555e6f12c509eb1702372039 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 63900.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_865ab0e7c1b30b0b977dcc188ee0f8ca = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aadba7b034c73d9d86c53e2dccc18143 = $(`<div id="html_aadba7b034c73d9d86c53e2dccc18143" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: V0B<br>         SPSS: 63.9 km | Actual: 3602.2 km<br>         <b>Error: 3538 km</b>         </div>`)[0];
+                popup_865ab0e7c1b30b0b977dcc188ee0f8ca.setContent(html_aadba7b034c73d9d86c53e2dccc18143);
+            
+        
+
+        circle_806ee815555e6f12c509eb1702372039.bindPopup(popup_865ab0e7c1b30b0b977dcc188ee0f8ca)
+        ;
+
+        
+    
+    
+            var circle_marker_b5c6a52ad0d72bd34a6d4f4192fafdb6 = L.circleMarker(
+                [49.50255063894071, -115.70584503887387],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_05d67108928165b1588a4ba314429c36 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3609000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_cfed8e5386bf322cee9ae3fd121de71f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ef76978684a911f3c8bf12f53c3b868d = $(`<div id="html_ef76978684a911f3c8bf12f53c3b868d" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: N0L<br>         SPSS: 3609.0 km | Actual: 203.1 km<br>         <b>Error: 3406 km</b>         </div>`)[0];
+                popup_cfed8e5386bf322cee9ae3fd121de71f.setContent(html_ef76978684a911f3c8bf12f53c3b868d);
+            
+        
+
+        circle_05d67108928165b1588a4ba314429c36.bindPopup(popup_cfed8e5386bf322cee9ae3fd121de71f)
+        ;
+
+        
+    
+    
+            var circle_marker_27b4b81637a5ab4fe029645379f6e0de = L.circleMarker(
+                [42.83383527647612, -81.36387523211073],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_e66793f2318b232bb02f8f1a30ef3878 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3236000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_eea491fe6cfd6066934d8ee432a91cc0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d3cd45fb9f69cdc2d1346739a9bd11a0 = $(`<div id="html_d3cd45fb9f69cdc2d1346739a9bd11a0" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L3X<br>         SPSS: 3236.0 km | Actual: 58.2 km<br>         <b>Error: 3178 km</b>         </div>`)[0];
+                popup_eea491fe6cfd6066934d8ee432a91cc0.setContent(html_d3cd45fb9f69cdc2d1346739a9bd11a0);
+            
+        
+
+        circle_e66793f2318b232bb02f8f1a30ef3878.bindPopup(popup_eea491fe6cfd6066934d8ee432a91cc0)
+        ;
+
+        
+    
+    
+            var circle_marker_99157d38c1d440c3559aa80567918b2f = L.circleMarker(
+                [44.041860011251885, -79.47147036652788],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_55206ad0274809e4d756c79947fcd135 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 342000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_57f0e156973e475fdcc772b43da8afc6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23be42eaa30a3f545d9fa47eda50fbe8 = $(`<div id="html_23be42eaa30a3f545d9fa47eda50fbe8" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: T2N<br>         SPSS: 342.0 km | Actual: 3418.3 km<br>         <b>Error: 3076 km</b>         </div>`)[0];
+                popup_57f0e156973e475fdcc772b43da8afc6.setContent(html_23be42eaa30a3f545d9fa47eda50fbe8);
+            
+        
+
+        circle_55206ad0274809e4d756c79947fcd135.bindPopup(popup_57f0e156973e475fdcc772b43da8afc6)
+        ;
+
+        
+    
+    
+            var circle_marker_5503db5b96525f05bae671bd9312f030 = L.circleMarker(
+                [51.05899867605083, -114.10755047045944],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_47b213233e5d00d2d238b509b3b3fa9c = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3082000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_fac2d9339d92d29a2d0acc46269018ec = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b965dfe131f77d6c8d43780521da2760 = $(`<div id="html_b965dfe131f77d6c8d43780521da2760" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: M5M<br>         SPSS: 3082.0 km | Actual: 9.9 km<br>         <b>Error: 3072 km</b>         </div>`)[0];
+                popup_fac2d9339d92d29a2d0acc46269018ec.setContent(html_b965dfe131f77d6c8d43780521da2760);
+            
+        
+
+        circle_47b213233e5d00d2d238b509b3b3fa9c.bindPopup(popup_fac2d9339d92d29a2d0acc46269018ec)
+        ;
+
+        
+    
+    
+            var circle_marker_b426b06f8b410979d83fe0473eff53da = L.circleMarker(
+                [43.731055085240854, -79.41748087363771],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_7dc30555c4a32e5b7cc0d23f4a650ab5 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2600.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_3b6d9293b6ea15977ec027ccd7a4075f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_679b2125c161c6869e22eb80a6e962bb = $(`<div id="html_679b2125c161c6869e22eb80a6e962bb" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: A1X<br>         SPSS: 2.6 km | Actual: 3057.1 km<br>         <b>Error: 3055 km</b>         </div>`)[0];
+                popup_3b6d9293b6ea15977ec027ccd7a4075f.setContent(html_679b2125c161c6869e22eb80a6e962bb);
+            
+        
+
+        circle_7dc30555c4a32e5b7cc0d23f4a650ab5.bindPopup(popup_3b6d9293b6ea15977ec027ccd7a4075f)
+        ;
+
+        
+    
+    
+            var circle_marker_564bb0a51488b53ed10c81b0d3a0326e = L.circleMarker(
+                [47.489039527109945, -53.01961565740045],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_c62333d09c833e600229fe926e73ec44 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26700.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_dc9e52e731f036b5b09745a4f9c8892b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6040f49bcd6855140f5771da422a151a = $(`<div id="html_6040f49bcd6855140f5771da422a151a" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: A1N<br>         SPSS: 26.7 km | Actual: 3077.5 km<br>         <b>Error: 3051 km</b>         </div>`)[0];
+                popup_dc9e52e731f036b5b09745a4f9c8892b.setContent(html_6040f49bcd6855140f5771da422a151a);
+            
+        
+
+        circle_c62333d09c833e600229fe926e73ec44.bindPopup(popup_dc9e52e731f036b5b09745a4f9c8892b)
+        ;
+
+        
+    
+    
+            var circle_marker_b94fd905a44028b2e76135de3859725b = L.circleMarker(
+                [47.51659129483472, -52.80797878288918],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_5d414c001d82d1eb8cc2272a32fe3c7d = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 37100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_7c515d155c7270a11690c8ef9a8f43c4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_79b31d15781a72945b077e82b579b795 = $(`<div id="html_79b31d15781a72945b077e82b579b795" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: A1N<br>         SPSS: 37.1 km | Actual: 3077.5 km<br>         <b>Error: 3040 km</b>         </div>`)[0];
+                popup_7c515d155c7270a11690c8ef9a8f43c4.setContent(html_79b31d15781a72945b077e82b579b795);
+            
+        
+
+        circle_5d414c001d82d1eb8cc2272a32fe3c7d.bindPopup(popup_7c515d155c7270a11690c8ef9a8f43c4)
+        ;
+
+        
+    
+    
+            var circle_marker_5ddad25ee01e950277b645572cfbcd10 = L.circleMarker(
+                [47.51659129483472, -52.80797878288918],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_254090c392a3de07537f473dd8a0d391 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3082000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_3ef99cd67e0f6ee36eb0c87748852fb1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63ced6b73e9f79cde151bfbf0f34e64e = $(`<div id="html_63ced6b73e9f79cde151bfbf0f34e64e" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L3V<br>         SPSS: 3082.0 km | Actual: 130.7 km<br>         <b>Error: 2951 km</b>         </div>`)[0];
+                popup_3ef99cd67e0f6ee36eb0c87748852fb1.setContent(html_63ced6b73e9f79cde151bfbf0f34e64e);
+            
+        
+
+        circle_254090c392a3de07537f473dd8a0d391.bindPopup(popup_3ef99cd67e0f6ee36eb0c87748852fb1)
+        ;
+
+        
+    
+    
+            var circle_marker_753c941bc264a87c1e1c602c420b03e6 = L.circleMarker(
+                [44.61428557960744, -79.42065013997933],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_021c711b691a173da12e3bf44b2c1198 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26700.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_8044a2604cb53cfe53b430f43a4964fb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_04ea9a0c746673554b88436c8998a026 = $(`<div id="html_04ea9a0c746673554b88436c8998a026" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: A0G<br>         SPSS: 26.7 km | Actual: 2789.9 km<br>         <b>Error: 2763 km</b>         </div>`)[0];
+                popup_8044a2604cb53cfe53b430f43a4964fb.setContent(html_04ea9a0c746673554b88436c8998a026);
+            
+        
+
+        circle_021c711b691a173da12e3bf44b2c1198.bindPopup(popup_8044a2604cb53cfe53b430f43a4964fb)
+        ;
+
+        
+    
+    
+            var circle_marker_bb7083dc1f19d9843b35b38742193ea6 = L.circleMarker(
+                [49.21645821101191, -54.439041326893786],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_fd9eb2fa18a873ab414be02f3af15816 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2728000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_0c1c129c1d6474881a04adb0ca024458 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c9056477adb2553de78976398b4250f9 = $(`<div id="html_c9056477adb2553de78976398b4250f9" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L1V<br>         SPSS: 2728.0 km | Actual: 42.3 km<br>         <b>Error: 2686 km</b>         </div>`)[0];
+                popup_0c1c129c1d6474881a04adb0ca024458.setContent(html_c9056477adb2553de78976398b4250f9);
+            
+        
+
+        circle_fd9eb2fa18a873ab414be02f3af15816.bindPopup(popup_0c1c129c1d6474881a04adb0ca024458)
+        ;
+
+        
+    
+    
+            var circle_marker_31f603026feb43bebd143c9c8d5405c3 = L.circleMarker(
+                [43.83188021073787, -79.11260078717581],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_1082574a50d84087808f40058fea81d2 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 40700.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_fbdf13e70c4a98ebd94cdf11492a162e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b1aba2b4e3a9f27010b65dd19d638fbf = $(`<div id="html_b1aba2b4e3a9f27010b65dd19d638fbf" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: R3T<br>         SPSS: 40.7 km | Actual: 2224.8 km<br>         <b>Error: 2184 km</b>         </div>`)[0];
+                popup_fbdf13e70c4a98ebd94cdf11492a162e.setContent(html_b1aba2b4e3a9f27010b65dd19d638fbf);
+            
+        
+
+        circle_1082574a50d84087808f40058fea81d2.bindPopup(popup_fbdf13e70c4a98ebd94cdf11492a162e)
+        ;
+
+        
+    
+    
+            var circle_marker_d28343026b8b326694fd581d035505d9 = L.circleMarker(
+                [49.80856897440022, -97.15548377881711],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_027c243b3ab757d723b8db9c9d5a9e3e = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2058000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_6e3be40379ac471f5eaa3fe565aaa172 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5e680a86dbaee1c065f066206e3065c0 = $(`<div id="html_5e680a86dbaee1c065f066206e3065c0" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L1N<br>         SPSS: 2058.0 km | Actual: 58.3 km<br>         <b>Error: 2000 km</b>         </div>`)[0];
+                popup_6e3be40379ac471f5eaa3fe565aaa172.setContent(html_5e680a86dbaee1c065f066206e3065c0);
+            
+        
+
+        circle_027c243b3ab757d723b8db9c9d5a9e3e.bindPopup(popup_6e3be40379ac471f5eaa3fe565aaa172)
+        ;
+
+        
+    
+    
+            var circle_marker_0af29a6455533649b01a351384d2f2e6 = L.circleMarker(
+                [43.88096062373483, -78.93327474053389],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_9445d59ac95e632813483619224ab7b9 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 2005000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_c17db0c5a4213a03b1cf7879c4335d55 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2ba1db9bde36fa0f7e06a2d05d41f81e = $(`<div id="html_2ba1db9bde36fa0f7e06a2d05d41f81e" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: M1B<br>         SPSS: 2005.0 km | Actual: 32.6 km<br>         <b>Error: 1972 km</b>         </div>`)[0];
+                popup_c17db0c5a4213a03b1cf7879c4335d55.setContent(html_2ba1db9bde36fa0f7e06a2d05d41f81e);
+            
+        
+
+        circle_9445d59ac95e632813483619224ab7b9.bindPopup(popup_c17db0c5a4213a03b1cf7879c4335d55)
+        ;
+
+        
+    
+    
+            var circle_marker_bc7b900e91775325efe92dc2d1098a0e = L.circleMarker(
+                [43.80534760050148, -79.2067843716283],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_836149d054ff83bf8db7820375bcd126 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 40700.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_42ed59179816648f7158d2ab0cbaddb6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2a04ab65d60a45fdf80bdc0d2b735b05 = $(`<div id="html_2a04ab65d60a45fdf80bdc0d2b735b05" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: B1V<br>         SPSS: 40.7 km | Actual: 2009.4 km<br>         <b>Error: 1969 km</b>         </div>`)[0];
+                popup_42ed59179816648f7158d2ab0cbaddb6.setContent(html_2a04ab65d60a45fdf80bdc0d2b735b05);
+            
+        
+
+        circle_836149d054ff83bf8db7820375bcd126.bindPopup(popup_42ed59179816648f7158d2ab0cbaddb6)
+        ;
+
+        
+    
+    
+            var circle_marker_06fbd5d35f38bdfb694df3a88a9d295c = L.circleMarker(
+                [46.240771379921256, -60.23016814927822],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_445eaea2e46b5887120d46fdadebdba9 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1892000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_9edaade574301d34d14df709de41b005 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d5cfee217048eada165361dcb617f953 = $(`<div id="html_d5cfee217048eada165361dcb617f953" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L7J<br>         SPSS: 1892.0 km | Actual: 69.9 km<br>         <b>Error: 1822 km</b>         </div>`)[0];
+                popup_9edaade574301d34d14df709de41b005.setContent(html_d5cfee217048eada165361dcb617f953);
+            
+        
+
+        circle_445eaea2e46b5887120d46fdadebdba9.bindPopup(popup_9edaade574301d34d14df709de41b005)
+        ;
+
+        
+    
+    
+            var circle_marker_1a3062a4f3884ca5bcc08e332aefaee4 = L.circleMarker(
+                [43.63203360464944, -80.03909482346863],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_7abac50ae82a190052899092ceb184c0 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 26700.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_6cd8d8803095b74660e5d675f2e86c2d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_03514ed26ae75e882da8f6b4b0135263 = $(`<div id="html_03514ed26ae75e882da8f6b4b0135263" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: B0J<br>         SPSS: 26.7 km | Actual: 1826.7 km<br>         <b>Error: 1800 km</b>         </div>`)[0];
+                popup_6cd8d8803095b74660e5d675f2e86c2d.setContent(html_03514ed26ae75e882da8f6b4b0135263);
+            
+        
+
+        circle_7abac50ae82a190052899092ceb184c0.bindPopup(popup_6cd8d8803095b74660e5d675f2e86c2d)
+        ;
+
+        
+    
+    
+            var circle_marker_f326c920b1c8bd238e3c7d14c7d35a57 = L.circleMarker(
+                [44.59470189024756, -63.818522632933224],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_de212877aa887b55ad4be0497e2f7b32 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 3072000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_d13d9f0313493debd741bf2f1af66dcb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_351d765d710dbe822688e667414fdb2f = $(`<div id="html_351d765d710dbe822688e667414fdb2f" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: P7C<br>         SPSS: 3072.0 km | Actual: 1380.3 km<br>         <b>Error: 1692 km</b>         </div>`)[0];
+                popup_d13d9f0313493debd741bf2f1af66dcb.setContent(html_351d765d710dbe822688e667414fdb2f);
+            
+        
+
+        circle_de212877aa887b55ad4be0497e2f7b32.bindPopup(popup_d13d9f0313493debd741bf2f1af66dcb)
+        ;
+
+        
+    
+    
+            var circle_marker_ec5cd7552f72e4962a7f73beb375479c = L.circleMarker(
+                [48.39225465800454, -89.270460275873],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_c19cef46be36a87996450641f8ed1ddf = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1564000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_a56181157779a3865f4f86af71356864 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_074e42684904fa27e1b9c0ff211cccf3 = $(`<div id="html_074e42684904fa27e1b9c0ff211cccf3" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: L0L<br>         SPSS: 1564.0 km | Actual: 100.9 km<br>         <b>Error: 1463 km</b>         </div>`)[0];
+                popup_a56181157779a3865f4f86af71356864.setContent(html_074e42684904fa27e1b9c0ff211cccf3);
+            
+        
+
+        circle_c19cef46be36a87996450641f8ed1ddf.bindPopup(popup_a56181157779a3865f4f86af71356864)
+        ;
+
+        
+    
+    
+            var circle_marker_74700e2a950226d280ad3497f382feaa = L.circleMarker(
+                [44.44164230118691, -79.71530396767774],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_df1a7d284a38846334aed296d8dc2f33 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 37100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_141e5e0720e88f620b862a342011fb1d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0898d69fe2c6bccef32fc9ff0764bd49 = $(`<div id="html_0898d69fe2c6bccef32fc9ff0764bd49" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: E4R<br>         SPSS: 37.1 km | Actual: 1479.4 km<br>         <b>Error: 1442 km</b>         </div>`)[0];
+                popup_141e5e0720e88f620b862a342011fb1d.setContent(html_0898d69fe2c6bccef32fc9ff0764bd49);
+            
+        
+
+        circle_df1a7d284a38846334aed296d8dc2f33.bindPopup(popup_141e5e0720e88f620b862a342011fb1d)
+        ;
+
+        
+    
+    
+            var circle_marker_812eeef598d0bc4df655fef964ea067a = L.circleMarker(
+                [46.32292138236598, -64.59517341973121],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            var circle_8c9843b73bc4eebf8a2cc1648998e456 = L.circle(
+                [43.6534492, -79.40547699999999],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 13000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+        var popup_a1643b46f34dbfe2ddbac16fdee9b3db = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f39c20824fb78b602184f0e486d1334c = $(`<div id="html_f39c20824fb78b602184f0e486d1334c" style="width: 100.0%; height: 100.0%;">         <b style="color: #8B0000;">TORONTO WESTERN - HIGH ERROR</b><br>         FSA: P7G<br>         SPSS: 13.0 km | Actual: 1378.9 km<br>         <b>Error: 1366 km</b>         </div>`)[0];
+                popup_a1643b46f34dbfe2ddbac16fdee9b3db.setContent(html_f39c20824fb78b602184f0e486d1334c);
+            
+        
+
+        circle_8c9843b73bc4eebf8a2cc1648998e456.bindPopup(popup_a1643b46f34dbfe2ddbac16fdee9b3db)
+        ;
+
+        
+    
+    
+            var circle_marker_7d11cc606bf8f19fd39fa949bb1d0206 = L.circleMarker(
+                [48.487548322603715, -89.32781030386266],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#FF0000", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_f284cb56d68b80ebb530d1a4d3c8a27e);
+        
+    
+            feature_group_f284cb56d68b80ebb530d1a4d3c8a27e.addTo(map_3cc201f52cebbad985ef7826d40735e5);
+        
+    
+            var feature_group_8427b987c1c6359bdb212a8a184ee24a = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_5a491161e3d626bdeeed5977d692b08c = L.marker(
+                [44.645789, -63.5863854],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_5d6a7b27a597ac1aa8628328be1401a4 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_625fa4ba890d073da12fd275b80049e5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_73445074226c125bf3f64bd8198786de = $(`<div id="html_73445074226c125bf3f64bd8198786de" style="width: 100.0%; height: 100.0%;"><b>QEII Health Sciences Centre Halifax</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_625fa4ba890d073da12fd275b80049e5.setContent(html_73445074226c125bf3f64bd8198786de);
+            
+        
+
+        marker_5a491161e3d626bdeeed5977d692b08c.bindPopup(popup_625fa4ba890d073da12fd275b80049e5)
+        ;
+
+        
+    
+    
+            marker_5a491161e3d626bdeeed5977d692b08c.bindTooltip(
+                `<div>
+                     QEII Health Sciences Centre Halifax
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5a491161e3d626bdeeed5977d692b08c.setIcon(icon_5d6a7b27a597ac1aa8628328be1401a4);
+            
+    
+            var marker_17ef43eab9433d569bd0caabebc8496b = L.marker(
+                [42.9612065, -81.2264574],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_eb481d6c7ade701b1eb1394db69cf417 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d0161260cf1c844db765baf38d5827b0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e72d5073cc629e412a856868e7664088 = $(`<div id="html_e72d5073cc629e412a856868e7664088" style="width: 100.0%; height: 100.0%;"><b>London Health Sciences</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_d0161260cf1c844db765baf38d5827b0.setContent(html_e72d5073cc629e412a856868e7664088);
+            
+        
+
+        marker_17ef43eab9433d569bd0caabebc8496b.bindPopup(popup_d0161260cf1c844db765baf38d5827b0)
+        ;
+
+        
+    
+    
+            marker_17ef43eab9433d569bd0caabebc8496b.bindTooltip(
+                `<div>
+                     London Health Sciences
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_17ef43eab9433d569bd0caabebc8496b.setIcon(icon_eb481d6c7ade701b1eb1394db69cf417);
+            
+    
+            var marker_74355cbed7624102b0bff4ebf879b553 = L.marker(
+                [53.5212034, -113.5231247],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_e1cd7d7a898f32dd4f5303e4ee9c8c9a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_67eccf516ab13401b4eea02fb1892fac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec568182090ea763fb2a19cf40d9f1cd = $(`<div id="html_ec568182090ea763fb2a19cf40d9f1cd" style="width: 100.0%; height: 100.0%;"><b>University of Alberta Hospital</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_67eccf516ab13401b4eea02fb1892fac.setContent(html_ec568182090ea763fb2a19cf40d9f1cd);
+            
+        
+
+        marker_74355cbed7624102b0bff4ebf879b553.bindPopup(popup_67eccf516ab13401b4eea02fb1892fac)
+        ;
+
+        
+    
+    
+            marker_74355cbed7624102b0bff4ebf879b553.bindTooltip(
+                `<div>
+                     University of Alberta Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_74355cbed7624102b0bff4ebf879b553.setIcon(icon_e1cd7d7a898f32dd4f5303e4ee9c8c9a);
+            
+    
+            var marker_0541e8e590f72f5cf0a6d42fdb838070 = L.marker(
+                [51.06432580000001, -114.1339239],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_27d6afdf44c586a041e8c62ac6858d4e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_dfc6f819495fe915d12d8edf62721572 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19c2fc04bfee7e9320f0e1da6cf6f25b = $(`<div id="html_19c2fc04bfee7e9320f0e1da6cf6f25b" style="width: 100.0%; height: 100.0%;"><b>Foothills Hospital</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_dfc6f819495fe915d12d8edf62721572.setContent(html_19c2fc04bfee7e9320f0e1da6cf6f25b);
+            
+        
+
+        marker_0541e8e590f72f5cf0a6d42fdb838070.bindPopup(popup_dfc6f819495fe915d12d8edf62721572)
+        ;
+
+        
+    
+    
+            marker_0541e8e590f72f5cf0a6d42fdb838070.bindTooltip(
+                `<div>
+                     Foothills Hospital
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0541e8e590f72f5cf0a6d42fdb838070.setIcon(icon_27d6afdf44c586a041e8c62ac6858d4e);
+            
+    
+            var marker_9d9748b10f6405e6f41e9c404b72037a = L.marker(
+                [45.4471898, -71.8695899],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_d41930b4fa2cee8d4bab3234c272580a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_70b3479cfeb0e0a110dd1ef80b342566 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_55a73a96c52c1e230a3e3269f0d27737 = $(`<div id="html_55a73a96c52c1e230a3e3269f0d27737" style="width: 100.0%; height: 100.0%;"><b>Université de Sherbrooke Centre Hospitalier</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_70b3479cfeb0e0a110dd1ef80b342566.setContent(html_55a73a96c52c1e230a3e3269f0d27737);
+            
+        
+
+        marker_9d9748b10f6405e6f41e9c404b72037a.bindPopup(popup_70b3479cfeb0e0a110dd1ef80b342566)
+        ;
+
+        
+    
+    
+            marker_9d9748b10f6405e6f41e9c404b72037a.bindTooltip(
+                `<div>
+                     Université de Sherbrooke Centre Hospitalier
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9d9748b10f6405e6f41e9c404b72037a.setIcon(icon_d41930b4fa2cee8d4bab3234c272580a);
+            
+    
+            var marker_f2cc77af7754fd7e609151c310d34b26 = L.marker(
+                [45.51209859999999, -73.5570779],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_90a25a87df750d6fb9ac4f76eecfdf8c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_633d4cfdcb6113460725c49db6c229f0 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c62c16efbfb3040c13db76181da2a8e = $(`<div id="html_5c62c16efbfb3040c13db76181da2a8e" style="width: 100.0%; height: 100.0%;"><b>Centre hospitalier de l'Université de Montréal</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_633d4cfdcb6113460725c49db6c229f0.setContent(html_5c62c16efbfb3040c13db76181da2a8e);
+            
+        
+
+        marker_f2cc77af7754fd7e609151c310d34b26.bindPopup(popup_633d4cfdcb6113460725c49db6c229f0)
+        ;
+
+        
+    
+    
+            marker_f2cc77af7754fd7e609151c310d34b26.bindTooltip(
+                `<div>
+                     Centre hospitalier de l'Université de Montréal
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f2cc77af7754fd7e609151c310d34b26.setIcon(icon_90a25a87df750d6fb9ac4f76eecfdf8c);
+            
+    
+            var marker_25090661164ad962a2f5173a71bed4e7 = L.marker(
+                [46.8367613, -71.2257707],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_9bfe1a1034c55c575a79797833e944ec = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0000c19354f47d088268f7c9b794813e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_098ab483fd782d48a398c0fe06cfe1de = $(`<div id="html_098ab483fd782d48a398c0fe06cfe1de" style="width: 100.0%; height: 100.0%;"><b>Hôpital de l'Enfant-Jésus Quebec</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_0000c19354f47d088268f7c9b794813e.setContent(html_098ab483fd782d48a398c0fe06cfe1de);
+            
+        
+
+        marker_25090661164ad962a2f5173a71bed4e7.bindPopup(popup_0000c19354f47d088268f7c9b794813e)
+        ;
+
+        
+    
+    
+            marker_25090661164ad962a2f5173a71bed4e7.bindTooltip(
+                `<div>
+                     Hôpital de l'Enfant-Jésus Quebec
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_25090661164ad962a2f5173a71bed4e7.setIcon(icon_9bfe1a1034c55c575a79797833e944ec);
+            
+    
+            var marker_a8155ff69125dff8ea8bb809958fa611 = L.marker(
+                [52.1320629, -106.6418577],
+                {
+}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var icon_7bf76b1a68e938974f57443d647e57bc = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "ok-sign",
+  "prefix": "glyphicon",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb99ee1e5957456ae9367d12deea4225 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a1ef6aaa7e7aff446e1e32042649e50c = $(`<div id="html_a1ef6aaa7e7aff446e1e32042649e50c" style="width: 100.0%; height: 100.0%;"><b>Royal University Hospital Saskatoon</b><br>Mean SPSS Error: <17 km</div>`)[0];
+                popup_bb99ee1e5957456ae9367d12deea4225.setContent(html_a1ef6aaa7e7aff446e1e32042649e50c);
+            
+        
+
+        marker_a8155ff69125dff8ea8bb809958fa611.bindPopup(popup_bb99ee1e5957456ae9367d12deea4225)
+        ;
+
+        
+    
+    
+            marker_a8155ff69125dff8ea8bb809958fa611.bindTooltip(
+                `<div>
+                     Royal University Hospital Saskatoon
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_a8155ff69125dff8ea8bb809958fa611.setIcon(icon_7bf76b1a68e938974f57443d647e57bc);
+            
+    
+            var circle_2a9ca3184efdc1dca97358f1f847b3aa = L.circle(
+                [42.9612065, -81.2264574],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 1085400.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_4e05409ae9b5d05aa9a70d7197d5628c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3f95ffdd11b0f45c87f13cca7094b41a = $(`<div id="html_3f95ffdd11b0f45c87f13cca7094b41a" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: London Health Sciences<br>         FSA: P0T<br>         SPSS: 1085.4 km | Actual: 1283.1 km<br>         <b>Error: 198 km</b>         </div>`)[0];
+                popup_4e05409ae9b5d05aa9a70d7197d5628c.setContent(html_3f95ffdd11b0f45c87f13cca7094b41a);
+            
+        
+
+        circle_2a9ca3184efdc1dca97358f1f847b3aa.bindPopup(popup_4e05409ae9b5d05aa9a70d7197d5628c)
+        ;
+
+        
+    
+    
+            var circle_marker_ec9e88d0d4977d022acb9416e9b11e7e = L.circleMarker(
+                [49.26278850378638, -88.22888447457237],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_3cbaee8835ebb64520533910dfd40a1c = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 388900.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_47a1efd54f24e3ec3cd20a3ee0dc1668 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ef23b16f8f159ccfd5fe50e863bd7ff = $(`<div id="html_7ef23b16f8f159ccfd5fe50e863bd7ff" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: E7M<br>         SPSS: 388.9 km | Actual: 530.5 km<br>         <b>Error: 142 km</b>         </div>`)[0];
+                popup_47a1efd54f24e3ec3cd20a3ee0dc1668.setContent(html_7ef23b16f8f159ccfd5fe50e863bd7ff);
+            
+        
+
+        circle_3cbaee8835ebb64520533910dfd40a1c.bindPopup(popup_47a1efd54f24e3ec3cd20a3ee0dc1668)
+        ;
+
+        
+    
+    
+            var circle_marker_75c51df7147df97fbf6c98d917a88379 = L.circleMarker(
+                [46.15750897704227, -67.60812210991008],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_6a7b684cde080d1a9d2ca369e2c3c97c = L.circle(
+                [42.9612065, -81.2264574],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 159600.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_aa262ba9f29c50d9302041d9e7602eee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1d47f3eb93b5d607dc16e1c618f25658 = $(`<div id="html_1d47f3eb93b5d607dc16e1c618f25658" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: London Health Sciences<br>         FSA: N4G<br>         SPSS: 159.6 km | Actual: 57.3 km<br>         <b>Error: 102 km</b>         </div>`)[0];
+                popup_aa262ba9f29c50d9302041d9e7602eee.setContent(html_1d47f3eb93b5d607dc16e1c618f25658);
+            
+        
+
+        circle_6a7b684cde080d1a9d2ca369e2c3c97c.bindPopup(popup_aa262ba9f29c50d9302041d9e7602eee)
+        ;
+
+        
+    
+    
+            var circle_marker_f63f50e967b2d50875dbdbb60d6941e6 = L.circleMarker(
+                [42.86722092668508, -80.73137140272325],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_07f1d3d2effa0c4b5e5885ad6475a540 = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 396500.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_2f16ecf680c570a5656ae71dd0ba4597 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6dce16d0537f859278e07d20aaba13e0 = $(`<div id="html_6dce16d0537f859278e07d20aaba13e0" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: B0E<br>         SPSS: 396.5 km | Actual: 315.8 km<br>         <b>Error: 81 km</b>         </div>`)[0];
+                popup_2f16ecf680c570a5656ae71dd0ba4597.setContent(html_6dce16d0537f859278e07d20aaba13e0);
+            
+        
+
+        circle_07f1d3d2effa0c4b5e5885ad6475a540.bindPopup(popup_2f16ecf680c570a5656ae71dd0ba4597)
+        ;
+
+        
+    
+    
+            var circle_marker_f581e16224729273014add0a1236723d = L.circleMarker(
+                [45.95919939587479, -61.07915659704578],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_d247b182ce2c659e6ba61e7ac2ee396c = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 396500.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_1a914a5381670afbdacafd19979e9d54 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5a22cd7dc501c90ff5a7586e02bc55e3 = $(`<div id="html_5a22cd7dc501c90ff5a7586e02bc55e3" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: B0E<br>         SPSS: 396.5 km | Actual: 315.8 km<br>         <b>Error: 81 km</b>         </div>`)[0];
+                popup_1a914a5381670afbdacafd19979e9d54.setContent(html_5a22cd7dc501c90ff5a7586e02bc55e3);
+            
+        
+
+        circle_d247b182ce2c659e6ba61e7ac2ee396c.bindPopup(popup_1a914a5381670afbdacafd19979e9d54)
+        ;
+
+        
+    
+    
+            var circle_marker_8e87ccb0e5b42de7a3b5456a7d203394 = L.circleMarker(
+                [45.95919939587479, -61.07915659704578],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_7b5da1b13f5e74b6a148944c4425ceea = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 315900.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_4c1b4238fe7f4c33393957b1078416a1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f415ebac0d7828db2c7a32cecd179e6 = $(`<div id="html_1f415ebac0d7828db2c7a32cecd179e6" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: C0A<br>         SPSS: 315.9 km | Actual: 240.7 km<br>         <b>Error: 75 km</b>         </div>`)[0];
+                popup_4c1b4238fe7f4c33393957b1078416a1.setContent(html_1f415ebac0d7828db2c7a32cecd179e6);
+            
+        
+
+        circle_7b5da1b13f5e74b6a148944c4425ceea.bindPopup(popup_4c1b4238fe7f4c33393957b1078416a1)
+        ;
+
+        
+    
+    
+            var circle_marker_ac6e60d396ce969db1b7b1c87217fe55 = L.circleMarker(
+                [46.254777774463136, -62.93370706082725],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_2fb493df72d98350b9c6021b3e2a800e = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 231100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_3cee431acdb4df44e9bb9eaa19f073c6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63c9bed40fe1ff77c6afaece6889f66c = $(`<div id="html_63c9bed40fe1ff77c6afaece6889f66c" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: B0S<br>         SPSS: 231.1 km | Actual: 180.0 km<br>         <b>Error: 51 km</b>         </div>`)[0];
+                popup_3cee431acdb4df44e9bb9eaa19f073c6.setContent(html_63c9bed40fe1ff77c6afaece6889f66c);
+            
+        
+
+        circle_2fb493df72d98350b9c6021b3e2a800e.bindPopup(popup_3cee431acdb4df44e9bb9eaa19f073c6)
+        ;
+
+        
+    
+    
+            var circle_marker_0df8cebdb091eb9b073463909c9f8be5 = L.circleMarker(
+                [44.80843586156325, -65.32602668940613],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_3ba8865a2eb99606fa3e3008a8390778 = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 99900.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_387de77e419fe1788e7d6280ea29d4d1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1671eb69f1b738f01fa5da55951fe7a4 = $(`<div id="html_1671eb69f1b738f01fa5da55951fe7a4" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: B0J<br>         SPSS: 99.9 km | Actual: 50.7 km<br>         <b>Error: 49 km</b>         </div>`)[0];
+                popup_387de77e419fe1788e7d6280ea29d4d1.setContent(html_1671eb69f1b738f01fa5da55951fe7a4);
+            
+        
+
+        circle_3ba8865a2eb99606fa3e3008a8390778.bindPopup(popup_387de77e419fe1788e7d6280ea29d4d1)
+        ;
+
+        
+    
+    
+            var circle_marker_acd0e83b28354ff6fc512c98c995ba12 = L.circleMarker(
+                [44.59470189024756, -63.818522632933224],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_65ba83a5ca2d36707a05144832e8ef6e = L.circle(
+                [42.9612065, -81.2264574],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 160100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_0c99a43919bf01fd6ee129c15e567406 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e6b1ef08aeb9cc18962c778972556b1b = $(`<div id="html_e6b1ef08aeb9cc18962c778972556b1b" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: London Health Sciences<br>         FSA: N0P<br>         SPSS: 160.1 km | Actual: 113.9 km<br>         <b>Error: 46 km</b>         </div>`)[0];
+                popup_0c99a43919bf01fd6ee129c15e567406.setContent(html_e6b1ef08aeb9cc18962c778972556b1b);
+            
+        
+
+        circle_65ba83a5ca2d36707a05144832e8ef6e.bindPopup(popup_0c99a43919bf01fd6ee129c15e567406)
+        ;
+
+        
+    
+    
+            var circle_marker_bba30c7bdfa9d71b86a49f0b6c5e1ccf = L.circleMarker(
+                [42.36379918790967, -82.22319622489336],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_09a5fbf88dfe9b5b01ac6e614170480f = L.circle(
+                [42.9612065, -81.2264574],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 93100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_0747718d5ab907f92b7692196bb9179a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a032f4d7fd9a45179db11734858f8a15 = $(`<div id="html_a032f4d7fd9a45179db11734858f8a15" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: London Health Sciences<br>         FSA: N0M<br>         SPSS: 93.1 km | Actual: 48.3 km<br>         <b>Error: 45 km</b>         </div>`)[0];
+                popup_0747718d5ab907f92b7692196bb9179a.setContent(html_a032f4d7fd9a45179db11734858f8a15);
+            
+        
+
+        circle_09a5fbf88dfe9b5b01ac6e614170480f.bindPopup(popup_0747718d5ab907f92b7692196bb9179a)
+        ;
+
+        
+    
+    
+            var circle_marker_5a35853f8e24875db342f512013aa48c = L.circleMarker(
+                [43.267816423221184, -81.50959119313],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_a098a686f7bc71276b8b547a908295fa = L.circle(
+                [42.9612065, -81.2264574],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 93100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_b954b1f5fcf88b7d6418e50ad2cc2031 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f41a71a6148df2a763d879d19d6ff4a = $(`<div id="html_1f41a71a6148df2a763d879d19d6ff4a" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: London Health Sciences<br>         FSA: N0M<br>         SPSS: 93.1 km | Actual: 48.3 km<br>         <b>Error: 45 km</b>         </div>`)[0];
+                popup_b954b1f5fcf88b7d6418e50ad2cc2031.setContent(html_1f41a71a6148df2a763d879d19d6ff4a);
+            
+        
+
+        circle_a098a686f7bc71276b8b547a908295fa.bindPopup(popup_b954b1f5fcf88b7d6418e50ad2cc2031)
+        ;
+
+        
+    
+    
+            var circle_marker_d24404416469633b65171f94fe244468 = L.circleMarker(
+                [43.267816423221184, -81.50959119313],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_20be5a3245a3edf8c635a232336b83b4 = L.circle(
+                [45.51209859999999, -73.5570779],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_d59a3962d0fa488dd75a7069c265f14e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_556acd9330e38e928b0d0231423b4d92 = $(`<div id="html_556acd9330e38e928b0d0231423b4d92" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Centre hospitalier de l'Université de Montréal<br>         FSA: J7V<br>         SPSS: 0.0 km | Actual: 44.1 km<br>         <b>Error: 44 km</b>         </div>`)[0];
+                popup_d59a3962d0fa488dd75a7069c265f14e.setContent(html_556acd9330e38e928b0d0231423b4d92);
+            
+        
+
+        circle_20be5a3245a3edf8c635a232336b83b4.bindPopup(popup_d59a3962d0fa488dd75a7069c265f14e)
+        ;
+
+        
+    
+    
+            var circle_marker_aadafe3f80b3f85af3b94982d55c528c = L.circleMarker(
+                [45.39174430738441, -74.00551122071418],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_c31c80fdf26f976a24b4f51a5a04f767 = L.circle(
+                [42.9612065, -81.2264574],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 98100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_55e03e09bb31a6accbf059d4fa8755ac = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3b0afce58ebff716b02ee2d9c0d260dd = $(`<div id="html_3b0afce58ebff716b02ee2d9c0d260dd" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: London Health Sciences<br>         FSA: N0G<br>         SPSS: 98.1 km | Actual: 138.6 km<br>         <b>Error: 41 km</b>         </div>`)[0];
+                popup_55e03e09bb31a6accbf059d4fa8755ac.setContent(html_3b0afce58ebff716b02ee2d9c0d260dd);
+            
+        
+
+        circle_c31c80fdf26f976a24b4f51a5a04f767.bindPopup(popup_55e03e09bb31a6accbf059d4fa8755ac)
+        ;
+
+        
+    
+    
+            var circle_marker_85219a8e8af22230b64b38131d4a7811 = L.circleMarker(
+                [43.98127244136948, -81.01121697050371],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_d65f6a199eb2265f351adca44547574e = L.circle(
+                [45.51209859999999, -73.5570779],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 37000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_294faf61a55955cb99acd21e91201d04 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c6f42b57f623beb5187eb13c177ab694 = $(`<div id="html_c6f42b57f623beb5187eb13c177ab694" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Centre hospitalier de l'Université de Montréal<br>         FSA: J6E<br>         SPSS: 37.0 km | Actual: 72.8 km<br>         <b>Error: 36 km</b>         </div>`)[0];
+                popup_294faf61a55955cb99acd21e91201d04.setContent(html_c6f42b57f623beb5187eb13c177ab694);
+            
+        
+
+        circle_d65f6a199eb2265f351adca44547574e.bindPopup(popup_294faf61a55955cb99acd21e91201d04)
+        ;
+
+        
+    
+    
+            var circle_marker_ce26b39f00257d077dbe0eab1e443dcc = L.circleMarker(
+                [46.0354050549692, -73.44753252981087],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_14a594831cae16581dd1fe63b7139070 = L.circle(
+                [45.51209859999999, -73.5570779],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 37000.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_cafcf2886141f936213d1b4e192a7639 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2f7c5cf03f6d9d43f7672520be8aa9ad = $(`<div id="html_2f7c5cf03f6d9d43f7672520be8aa9ad" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Centre hospitalier de l'Université de Montréal<br>         FSA: J6E<br>         SPSS: 37.0 km | Actual: 72.8 km<br>         <b>Error: 36 km</b>         </div>`)[0];
+                popup_cafcf2886141f936213d1b4e192a7639.setContent(html_2f7c5cf03f6d9d43f7672520be8aa9ad);
+            
+        
+
+        circle_14a594831cae16581dd1fe63b7139070.bindPopup(popup_cafcf2886141f936213d1b4e192a7639)
+        ;
+
+        
+    
+    
+            var circle_marker_b277033d206f94a9bdbffb64e2d408cc = L.circleMarker(
+                [46.0354050549692, -73.44753252981087],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_e98eb86f2b92e98200c819a111448522 = L.circle(
+                [45.51209859999999, -73.5570779],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_f19e05097fe46dc4ee99fe9b65ad3aef = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2c1a61e8fcec5f7e509e57bd02caf16 = $(`<div id="html_f2c1a61e8fcec5f7e509e57bd02caf16" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Centre hospitalier de l'Université de Montréal<br>         FSA: J3L<br>         SPSS: 0.0 km | Actual: 34.6 km<br>         <b>Error: 35 km</b>         </div>`)[0];
+                popup_f19e05097fe46dc4ee99fe9b65ad3aef.setContent(html_f2c1a61e8fcec5f7e509e57bd02caf16);
+            
+        
+
+        circle_e98eb86f2b92e98200c819a111448522.bindPopup(popup_f19e05097fe46dc4ee99fe9b65ad3aef)
+        ;
+
+        
+    
+    
+            var circle_marker_958f935acb55c910967850220b95d255 = L.circleMarker(
+                [45.44481054927997, -73.29309402668787],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_f5539798892fa27df6fc57e30655fc11 = L.circle(
+                [45.51209859999999, -73.5570779],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 31700.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_e4a489935f35b057728add0ba0229450 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_677bab1191287d94a99f1aac4dce6081 = $(`<div id="html_677bab1191287d94a99f1aac4dce6081" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Centre hospitalier de l'Université de Montréal<br>         FSA: J0J<br>         SPSS: 31.7 km | Actual: 61.8 km<br>         <b>Error: 30 km</b>         </div>`)[0];
+                popup_e4a489935f35b057728add0ba0229450.setContent(html_677bab1191287d94a99f1aac4dce6081);
+            
+        
+
+        circle_f5539798892fa27df6fc57e30655fc11.bindPopup(popup_e4a489935f35b057728add0ba0229450)
+        ;
+
+        
+    
+    
+            var circle_marker_d0b54ec6fe6dc32fb78e6705acced5a3 = L.circleMarker(
+                [45.16539830205293, -73.20645962897828],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_b8f06adfb9eda8e40de523981d26bfc7 = L.circle(
+                [45.51209859999999, -73.5570779],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 31700.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_312b034825fc796e8d68921f4b08bce6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6e0ffb23e292d3b5e3d8ac56dc07bf38 = $(`<div id="html_6e0ffb23e292d3b5e3d8ac56dc07bf38" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Centre hospitalier de l'Université de Montréal<br>         FSA: J0J<br>         SPSS: 31.7 km | Actual: 61.8 km<br>         <b>Error: 30 km</b>         </div>`)[0];
+                popup_312b034825fc796e8d68921f4b08bce6.setContent(html_6e0ffb23e292d3b5e3d8ac56dc07bf38);
+            
+        
+
+        circle_b8f06adfb9eda8e40de523981d26bfc7.bindPopup(popup_312b034825fc796e8d68921f4b08bce6)
+        ;
+
+        
+    
+    
+            var circle_marker_2b17cb8ca81a09bec36c9b800b3e5c60 = L.circleMarker(
+                [45.16539830205293, -73.20645962897828],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_d2db1f47bead8ad1199a45ff8b8c7784 = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 299100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_4a0c74c6c156f11d8c9e3d3d86771158 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4a83e77e35dc11b3cb8417a7b7a481a9 = $(`<div id="html_4a83e77e35dc11b3cb8417a7b7a481a9" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: C0B<br>         SPSS: 299.1 km | Actual: 327.5 km<br>         <b>Error: 28 km</b>         </div>`)[0];
+                popup_4a0c74c6c156f11d8c9e3d3d86771158.setContent(html_4a83e77e35dc11b3cb8417a7b7a481a9);
+            
+        
+
+        circle_d2db1f47bead8ad1199a45ff8b8c7784.bindPopup(popup_4a0c74c6c156f11d8c9e3d3d86771158)
+        ;
+
+        
+    
+    
+            var circle_marker_e0d6a1e61c38fb8280dc3c315797874e = L.circleMarker(
+                [46.58915367766875, -63.911762190504504],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_6c818d8eae09664db8a33c36966501ad = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 299100.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_8774f2539ecc93e4c50c5e55e4a39315 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b0a759c5b9112ea55c453e0462c66f9a = $(`<div id="html_b0a759c5b9112ea55c453e0462c66f9a" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: C0B<br>         SPSS: 299.1 km | Actual: 327.5 km<br>         <b>Error: 28 km</b>         </div>`)[0];
+                popup_8774f2539ecc93e4c50c5e55e4a39315.setContent(html_b0a759c5b9112ea55c453e0462c66f9a);
+            
+        
+
+        circle_6c818d8eae09664db8a33c36966501ad.bindPopup(popup_8774f2539ecc93e4c50c5e55e4a39315)
+        ;
+
+        
+    
+    
+            var circle_marker_27930a1e773d8ff021002ee73d39bd81 = L.circleMarker(
+                [46.58915367766875, -63.911762190504504],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_dabe9e7bf154a8efca017ed0fe96d371 = L.circle(
+                [42.9612065, -81.2264574],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 348600.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_c4e6208b0cb4e9fb7349427d3b380359 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_53f96668bfee3c91e0c2079204f233ed = $(`<div id="html_53f96668bfee3c91e0c2079204f233ed" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: London Health Sciences<br>         FSA: K0K<br>         SPSS: 348.6 km | Actual: 374.6 km<br>         <b>Error: 26 km</b>         </div>`)[0];
+                popup_c4e6208b0cb4e9fb7349427d3b380359.setContent(html_53f96668bfee3c91e0c2079204f233ed);
+            
+        
+
+        circle_dabe9e7bf154a8efca017ed0fe96d371.bindPopup(popup_c4e6208b0cb4e9fb7349427d3b380359)
+        ;
+
+        
+    
+    
+            var circle_marker_389977578a4d756d05d5a61375363173 = L.circleMarker(
+                [44.19526473254754, -77.48592558627342],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_2abefc6120833846d9f86d83f5b3bbd5 = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 142600.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_1c62a03fb374500f8cfe358854e2818f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e0f8c135f6b65ac333d23c3f0c3fccb1 = $(`<div id="html_e0f8c135f6b65ac333d23c3f0c3fccb1" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: B0P<br>         SPSS: 142.6 km | Actual: 117.4 km<br>         <b>Error: 25 km</b>         </div>`)[0];
+                popup_1c62a03fb374500f8cfe358854e2818f.setContent(html_e0f8c135f6b65ac333d23c3f0c3fccb1);
+            
+        
+
+        circle_2abefc6120833846d9f86d83f5b3bbd5.bindPopup(popup_1c62a03fb374500f8cfe358854e2818f)
+        ;
+
+        
+    
+    
+            var circle_marker_101963487bd45981d2d51599ca281daa = L.circleMarker(
+                [45.04153980930544, -64.6631091505207],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_74d12844ff6c094a172d5816e49625dd = L.circle(
+                [44.645789, -63.5863854],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 142600.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_51b55d87218c56787fbba0804713f8b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5d6c9390d6bdfc564919007bd359d30b = $(`<div id="html_5d6c9390d6bdfc564919007bd359d30b" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: QEII Health Sciences Centre, Halifax<br>         FSA: B0P<br>         SPSS: 142.6 km | Actual: 117.4 km<br>         <b>Error: 25 km</b>         </div>`)[0];
+                popup_51b55d87218c56787fbba0804713f8b7.setContent(html_5d6c9390d6bdfc564919007bd359d30b);
+            
+        
+
+        circle_74d12844ff6c094a172d5816e49625dd.bindPopup(popup_51b55d87218c56787fbba0804713f8b7)
+        ;
+
+        
+    
+    
+            var circle_marker_dcd03316033dd904ebdbf08dac30a0f9 = L.circleMarker(
+                [45.04153980930544, -64.6631091505207],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_693ee6a6aa727e96ce96173375026783 = L.circle(
+                [45.4471898, -71.8695899],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 155800.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_aa52b5d508e39fb85a26a60cbf494c91 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1101a3d5a7849d3362314bd766566c05 = $(`<div id="html_1101a3d5a7849d3362314bd766566c05" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Université de Sherbrooke, Centre Hospitalier<br>         FSA: G0M<br>         SPSS: 155.8 km | Actual: 134.9 km<br>         <b>Error: 21 km</b>         </div>`)[0];
+                popup_aa52b5d508e39fb85a26a60cbf494c91.setContent(html_1101a3d5a7849d3362314bd766566c05);
+            
+        
+
+        circle_693ee6a6aa727e96ce96173375026783.bindPopup(popup_aa52b5d508e39fb85a26a60cbf494c91)
+        ;
+
+        
+    
+    
+            var circle_marker_c58e0893fd87a6b751ecbb5dc999463f = L.circleMarker(
+                [46.0405558886406, -70.70616358252401],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            var circle_ec44219a81fc0b5b2d13965f11593ecb = L.circle(
+                [45.51209859999999, -73.5570779],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#228B22", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 53600.0, "stroke": true, "weight": 2}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+        var popup_e003e11a9ff8f180ac5a16bd9878f071 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_757019eb2d9d456356dfb3cd28101bd0 = $(`<div id="html_757019eb2d9d456356dfb3cd28101bd0" style="width: 100.0%; height: 100.0%;">         <b style="color: #228B22;">OTHER HOSPITALS - LOW ERROR</b><br>         Hospital: Centre hospitalier de l'Université de Montréal<br>         FSA: J6X<br>         SPSS: 53.6 km | Actual: 32.9 km<br>         <b>Error: 21 km</b>         </div>`)[0];
+                popup_e003e11a9ff8f180ac5a16bd9878f071.setContent(html_757019eb2d9d456356dfb3cd28101bd0);
+            
+        
+
+        circle_ec44219a81fc0b5b2d13965f11593ecb.bindPopup(popup_e003e11a9ff8f180ac5a16bd9878f071)
+        ;
+
+        
+    
+    
+            var circle_marker_8e1731314405d277ff8599814587dbe0 = L.circleMarker(
+                [45.716794906157, -73.67165291829319],
+                {"bubblingMouseEvents": true, "color": "#228B22", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#32CD32", "fillOpacity": 0.8, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 6, "stroke": true, "weight": 3}
+            ).addTo(feature_group_8427b987c1c6359bdb212a8a184ee24a);
+        
+    
+            feature_group_8427b987c1c6359bdb212a8a184ee24a.addTo(map_3cc201f52cebbad985ef7826d40735e5);
+        
+    
+            var layer_control_99449ad69981e4b296ce210072bea4d3_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_7b6f503373bbfaeb9bd487f9d5693dc4,
+                },
+                overlays :  {
+                    "Toronto Western (Top 25 Errors)" : feature_group_f284cb56d68b80ebb530d1a4d3c8a27e,
+                    "Other Hospitals (Top 25 Errors)" : feature_group_8427b987c1c6359bdb212a8a184ee24a,
+                },
+            };
+            let layer_control_99449ad69981e4b296ce210072bea4d3 = L.control.layers(
+                layer_control_99449ad69981e4b296ce210072bea4d3_layers.base_layers,
+                layer_control_99449ad69981e4b296ce210072bea4d3_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": true,
+  "autoZIndex": true,
+}
+            ).addTo(map_3cc201f52cebbad985ef7826d40735e5);
+
+        
+</script>
+</html>
